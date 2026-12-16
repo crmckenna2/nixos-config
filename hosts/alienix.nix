@@ -15,6 +15,7 @@
       self.nixosModules.llm
       self.nixosModules.gaming
       self.nixosModules.networking
+      self.nixosModules.experimental
     ];
 
   };

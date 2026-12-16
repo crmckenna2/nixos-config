@@ -1,42 +1,50 @@
 { ... }: {
 
-flake.homeModules.zed = { pkgs, lib, ... }: {
+  flake.homeModules.zed = { pkgs, lib, ... }: {
 
-  programs.zed-editor = {
-    enable = true;
-    extensions = [ "nix" "lua" "c#" ];
+    programs.zed-editor = {
+      enable = true;
+      extensions = [ "nix" "lua" "csharp" ];
 
-    extraPackages = with pkgs; [
-      nixd
-      lua-language-server
-      omnisharp-roslyn
-      dotnet-sdk
-    ];
+      extraPackages = with pkgs; [
+        nixd
+        nixfmt-rfc-style
+        lua-language-server
+        roslyn-ls
+        dotnet-sdk
+      ];
 
-    userSettings = {
-      hour_format = "hour24";
-      vim_mode = true;
+      userSettings = {
+        hour_format = "hour24";
+        vim_mode = true;
 
-      lsp = {
-        nixd = {
-          binary = {
-            path = lib.getExe pkgs.nixd;
+        languages = {
+          Nix = {
+            language_servers = [ "nixd" "!nil" ];
           };
         };
-        lua-language-server = {
-          binary = {
-            path = lib.getExe pkgs.lua-language-server;
+
+        lsp = {
+          nixd = {
+            binary = {
+              path = lib.getExe pkgs.nixd;
+            };
           };
-        };
-        omnisharp = {
-          binary = {
-            path = lib.getExe pkgs.omnisharp-roslyn;
+          lua-language-server = {
+            binary = {
+              path = lib.getExe pkgs.lua-language-server;
+            };
+          };
+          roslyn = {
+            binary = {
+              path = lib.getExe pkgs.roslyn-ls;
+              arguments = [ "--stdio" "--autoLoadProjects" ];
+            };
           };
         };
       };
     };
-  };
 
-};
+  };
 
 }

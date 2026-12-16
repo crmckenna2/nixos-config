@@ -18,13 +18,6 @@
     networking.nameservers = [ "9.9.9.9" "149.112.112.112" "193.138.219.74" "193.138.218.74" ];
     services.resolved.enable = true;
 
-    # Domain blacklist 
-    networking.hosts = {
-      "0.0.0.0" = [
-        "www.youtube.com"
-      ];
-    };
-
     # MulticastDNS resolver
     services.avahi = {
       enable = true;
