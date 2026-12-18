@@ -3,6 +3,7 @@
   options.modules.desktop = {
 
     enable = lib.mkEnableOption "a GUI session with a desktop, or to run the machine headless.";
+    browsers.enable = lib.mkEnableOption "software to accessibly browse the internet at varying levels of security and privacy";
     audio.enable = lib.mkEnableOption "audio processing for the system.";
     bluetooth.enable = lib.mkEnableOption "bluetooth connections to the system.";
 
@@ -25,8 +26,8 @@
     (lib.mkIf config.modules.desktop.enable {
 
       # Enable the desktop submodules
-      modules.desktop.audio = lib.mkDefault true;
-      modules.desktop.bluetooth = lib.mkDefault true;
+      modules.desktop.audio.enable = lib.mkDefault true;
+      modules.desktop.bluetooth.enable = lib.mkDefault true;
       modules.desktop.compositor = lib.mkDefault "hyprland";
       modules.desktop.shell = lib.mkDefault "quickshell";
 
@@ -38,6 +39,15 @@
       ];
 
     })
+
+    (lib.mkIf config.modules.desktop.browsers.enable {
+      environment.systemPackages = with pkgs; [
+        (qutebrowser.override { enableWideVine = true; })
+        librewolf
+        tor-browser
+      ];
+    })
+
 
     (lib.mkIf config.modules.desktop.audio.enable {
       environment.systemPackages = [ pkgs.playerctl ];
