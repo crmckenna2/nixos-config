@@ -1,6 +1,8 @@
-{ ... }: {
+{ lib, config, pkgs, ... }: {
 
-  flake.homeModules.zed = { pkgs, lib, ... }: {
+  options.modules.zed.enable = lib.mkEnableOption "a GPU based IDE.";
+
+  config = lib.mkIf config.modules.zed.enable {
 
     programs.zed-editor = {
       enable = true;
