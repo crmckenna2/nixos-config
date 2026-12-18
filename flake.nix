@@ -8,13 +8,12 @@
     home-manager.url = "github:nix-community/home-manager";
 
     # Most recent stable branch of nixpkgs and home-manager
-    nixpkgs-stable.url = "github:nixos/nixpkgs/nixos-26.05";
+    nixpkgs-stable.url = "github:nixos/nixpkgs/nixos-26.11";
 
     # Third party raspberry pi support
     nixos-raspberrypi.url = "github:nvmd/nixos-raspberrypi/main";
 
     # Extra utilities
-    flake-parts.url = "github:hercules-ci/flake-parts";
     import-tree.url = "github:vic/import-tree";
 
   };
