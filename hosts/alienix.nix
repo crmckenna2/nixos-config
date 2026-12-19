@@ -1,6 +1,6 @@
-{ config, pkgs, ... }: {
+{ ... }: {
 
-  config = {
+  config = { config, pkgs, ... }: {
 
     networking.hostName = "alienix";
     nixpkgs.hostPlatform = "x86_64-linux";
@@ -23,7 +23,7 @@
     };
 
     home-manager.users.cody = {
-      stateVersion = "26.05";
+      home.stateVersion = "26.05";
       modules = {
         neovim.enable = true;
         zed.enable = true;

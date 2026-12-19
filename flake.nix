@@ -14,11 +14,11 @@
   outputs = inputs: let
     inherit (inputs) import-tree;
     lib = inputs.nixpkgs.lib;
-    utils = import ./lib { inherit inputs; };
+    helpers = import ./lib { inherit inputs; };
   in {
 
     nixosConfigurations = {
-      alienix = utils.mkHost ((import ./hosts/alienix.nix) { inherit inputs lib; });
+      alienix = helpers.mkHost ((import ./hosts/alienix.nix) { inherit inputs lib; });
     };
 
     nixosModules.default = import-tree ./modules/nixos;

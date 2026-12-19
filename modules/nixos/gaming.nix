@@ -12,9 +12,11 @@
   config = lib.mkMerge [
 
     (lib.mkIf config.modules.gaming.enable {
-      modules.steam.enable = lib.mkDefault true;
-      modules.minecraft.enable = lib.mkDefault true;
-      modules.homm3.enable = lib.mkDefault true;
+      modules.gaming = {
+        steam.enable = lib.mkDefault true;
+        minecraft.enable = lib.mkDefault true;
+        homm3.enable = lib.mkDefault true;
+      };
     })
 
     (lib.mkIf config.modules.gaming.steam.enable {

@@ -19,7 +19,7 @@
 
     # Symlink dotfiles
     home.file.".config" = {
-      source = ../dotfiles/.config;
+      source = ../../dotfiles/.config;
       recursive = true;
       force = true;
     };
