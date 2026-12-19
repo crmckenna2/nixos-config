@@ -16,6 +16,11 @@
       gaming.moonlight.enable = true;
     };
 
+    hardware.graphics.extraPkgs = [ pkgs.intel-media-driver ];
+    environment.sessionVariables = {
+      LIBVA_DRIVER_NAME = "iHD";
+    };
+
     users.users.cody = {
       isNormalUser = true;
       description = "cody";
