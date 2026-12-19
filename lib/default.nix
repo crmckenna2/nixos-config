@@ -5,7 +5,12 @@
 
   helpers = {
 
-    mkHost = { builder ? lib.nixosSystem, extraSpecialArgs ? {}, config, ... }: builder {
+    mkHost = {
+      builder ? lib.nixosSystem,
+      extraBuilderArgs ? {},
+      extraSpecialArgs ? {},
+      config, ...
+    }: builder ({
       specialArgs = { inherit inputs helpers; } // extraSpecialArgs;
       modules = [
         (import-tree ../modules/nixos)
@@ -20,7 +25,7 @@
         }
         config
       ];
-    };
+    } // extraBuilderArgs);
 
   };
 

@@ -8,7 +8,7 @@
     bluetooth.enable = lib.mkEnableOption "bluetooth connections to the system.";
 
     displayType = lib.mkOption {
-      type = lib.types.enum [ "monitor" "backlight" "both" ];
+      type = lib.types.nullOr (lib.types.enum [ "monitor" "backlight" "both" ]);
       description = "Whether the desktop will be displayed on a monitor or backlight.";
     };
 

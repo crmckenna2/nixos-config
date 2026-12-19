@@ -1,6 +1,7 @@
 { inputs, ... }: {
 
   builder = inputs.nixos-raspberrypi.lib.nixosSystem;
+  extraBuilderArgs = { inherit (inputs) nixpkgs; };
   extraSpecialArgs = inputs;
 
   config = { config, pkgs, ... }: {
