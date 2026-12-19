@@ -30,10 +30,13 @@
 
     (lib.mkIf config.modules.desktop.enable {
 
-      modules.desktop.audio.enable = lib.mkDefault true;
-      modules.desktop.bluetooth.enable = lib.mkDefault true;
-      modules.desktop.compositor = lib.mkDefault "hyprland";
-      modules.desktop.shell = lib.mkDefault "quickshell";
+      modules.desktop = {
+        browsers.enable = lib.mkDefault true;
+        audio.enable = lib.mkDefault true;
+        bluetooth.enable = lib.mkDefault true;
+        compositor = lib.mkDefault "hyprland";
+        shell = lib.mkDefault "quickshell";
+      };
 
       hardware.graphics.enable = true;
 

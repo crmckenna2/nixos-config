@@ -11,6 +11,7 @@
       desktop.enable = true;
       desktop.displayType = "monitor";
       development.enable = true;
+      development.agentic.enable = true;
       ollama.enable = true;
       gaming.enable = true;
     };
@@ -50,6 +51,9 @@
       package = config.boot.kernelPackages.nvidiaPackages.latest;
     };
 
+    hardware.enableRedistributableFirmware = true;
+    hardware.cpu.intel.updateMicrocode = true;
+
     # Use CUDA cache
     nix.settings = {
       substituters = [
@@ -73,8 +77,6 @@
     };
 
     swapDevices = [ ];
-
-    hardware.cpu.intel.updateMicrocode = config.hardware.enableRedistributableFirmware;
 
   };
 

@@ -8,6 +8,7 @@
     (lib.mkIf config.modules.development.enable {
       environment.systemPackages = with pkgs; [
         tmux
+        btop
         tree
         ripgrep
         fzf
