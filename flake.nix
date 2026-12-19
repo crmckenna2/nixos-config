@@ -1,30 +1,29 @@
 {
-  description = "A flake describing configurations for Cody's machines.";
+
+  description = "A flake describing configurations for my machines.";
 
   inputs = {
-
-    # Unstable branch of nixpkgs and home-manager
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
-    home-manager.url = "github:nix-community/home-manager";
-
-    # Most recent stable branch of nixpkgs and home-manager
     nixpkgs-stable.url = "github:nixos/nixpkgs/nixos-26.11";
-
-    # Third party raspberry pi support
+    home-manager.url = "github:nix-community/home-manager";
+    home-manager.inputs.nixpkgs.follows = "nixpkgs";
     nixos-raspberrypi.url = "github:nvmd/nixos-raspberrypi/main";
-
-    # Extra utilities
     import-tree.url = "github:vic/import-tree";
+  };
+
+  outputs = inputs: let
+    inherit (inputs) import-tree;
+    lib = inputs.nixpkgs.lib;
+    utils = import ./lib { inherit inputs; };
+  in {
+
+    nixosConfigurations = {
+      alienix = utils.mkHost ((import ./hosts/alienix.nix) { inherit inputs lib; });
+    };
+
+    nixosModules.default = import-tree ./modules/nixos;
+    homeModules.default = import-tree ./modules/home;
 
   };
  
-  # Declare the outputs recursively with import-tree
-  outputs = inputs: inputs.flake-parts.lib.mkFlake { inherit inputs; }
-    (inputs.import-tree [
-      ./flake-utils
-      ./modules
-      ./hosts
-      ./users
-    ]);
-
 }

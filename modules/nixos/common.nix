@@ -21,10 +21,6 @@
       })
     ];
 
-    # Home manager setup and configuration
-    home-manager.useGlobalPkgs = true;
-    home-manager.useUserPackages = true;
-
     # Essential packages
     programs.fish.enable = true;
     environment.systemPackages = with pkgs; [

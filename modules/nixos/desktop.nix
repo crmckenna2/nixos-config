@@ -7,6 +7,11 @@
     audio.enable = lib.mkEnableOption "audio processing for the system.";
     bluetooth.enable = lib.mkEnableOption "bluetooth connections to the system.";
 
+    displayType = lib.mkOption {
+      type = lib.types.enum [ "monitor" "backlight" "both" ];
+      description = "Whether the desktop will be displayed on a monitor or backlight.";
+    };
+
     compositor = lib.mkOption {
       type = lib.types.nullOr (lib.types.enum [ "hyprland" ]);
       default = null;
@@ -25,15 +30,14 @@
 
     (lib.mkIf config.modules.desktop.enable {
 
-      # Enable the desktop submodules
       modules.desktop.audio.enable = lib.mkDefault true;
       modules.desktop.bluetooth.enable = lib.mkDefault true;
       modules.desktop.compositor = lib.mkDefault "hyprland";
       modules.desktop.shell = lib.mkDefault "quickshell";
 
-      # Include desktop-universal packages
+      hardware.graphics.enable = true;
+
       environment.systemPackages = with pkgs; [
-        brightnessctl
         foot
         wev
       ];
@@ -74,13 +78,21 @@
       };
     })
 
+    (lib.mkIf (config.modules.desktop.displayType == "monitor" || config.modules.desktop.displayType == "both") {
+      environment.systemPackages = [ pkgs.ddcutil ];
+      hardware.i2c.enable = true;
+    })
+
+    (lib.mkIf (config.modules.desktop.displayType == "backlight" || config.modules.desktop.displayType == "both") {
+      environment.systemPackages = [ pkgs.brightnessctl ];
+    })
+
+
     (lib.mkIf (config.modules.desktop.compositor == "hyprland") {
 
-      # Enable hyprland and its session manager
       programs.hyprland.enable = true;
       programs.hyprland.withUWSM = true;
 
-      # Configure the portals for hyprland
       xdg.portal = {
         enable = true;
         extraPortals = with pkgs; [
@@ -89,7 +101,6 @@
         ];
       };
 
-      # Launch hyprland at startup
       services.greetd = {
         enable = true;
         settings = rec {
@@ -101,7 +112,6 @@
         };
       };
 
-      # Include a hyprland-native authenticator
       environment.systemPackages = [ pkgs.hyprpolkitagent ];
 
       # Set an environment variable reccomendded by hyprland for electron applications

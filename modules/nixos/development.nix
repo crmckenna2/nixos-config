@@ -12,6 +12,8 @@
         ripgrep
         fzf
         fd
+        zip
+        unzip
       ];
     })
 

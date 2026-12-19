@@ -22,6 +22,7 @@
     })
 
     (lib.mkIf config.modules.gaming.minecraft.enable {
+      hardware.graphics.extraPackages = [ pkgs.ocl-icd ];
       environment.systemPackages = with pkgs; [
         (prismlauncher.override {
           jdks = [ jdk25 ];
