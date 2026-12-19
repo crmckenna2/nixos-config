@@ -54,7 +54,6 @@
     hardware.enableRedistributableFirmware = true;
     hardware.cpu.intel.updateMicrocode = true;
 
-    # Use CUDA cache
     nix.settings = {
       substituters = [
         "https://cache.nixos-cuda.org"

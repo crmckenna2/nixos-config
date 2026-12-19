@@ -5,8 +5,8 @@
 
   helpers = {
 
-    mkHost = { builder ? lib.nixosSystem, config, ... }: builder {
-      specialArgs = { inherit inputs helpers; };
+    mkHost = { builder ? lib.nixosSystem, extraSpecialArgs ? {}, config, ... }: builder {
+      specialArgs = { inherit inputs helpers; } // extraSpecialArgs;
       modules = [
         (import-tree ../modules/nixos)
         home-manager.nixosModules.home-manager
