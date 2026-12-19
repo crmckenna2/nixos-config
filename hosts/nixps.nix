@@ -13,6 +13,7 @@
       development.enable = true;
       development.agentic.enable = true;
       gaming.enable = true;
+      gaming.moonlight.enable = true;
     };
 
     users.users.cody = {

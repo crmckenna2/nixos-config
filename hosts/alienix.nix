@@ -14,6 +14,7 @@
       development.agentic.enable = true;
       ollama.enable = true;
       gaming.enable = true;
+      gaming.sunshine.enable = true;
     };
 
     users.users.cody = {
