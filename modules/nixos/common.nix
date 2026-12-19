@@ -25,7 +25,8 @@
     home-manager.useGlobalPkgs = true;
     home-manager.useUserPackages = true;
 
-    # Essential nix helper packages
+    # Essential packages
+    programs.fish.enable = true;
     environment.systemPackages = with pkgs; [
       git
       nix-index
