@@ -12,7 +12,6 @@
       desktop.displayType = "backlight";
       development.enable = true;
       development.agentic.enable = true;
-      ollama.enable = true;
       gaming.enable = true;
     };
 
@@ -67,25 +66,5 @@
     swapDevices = [ ];
 
   };
-
-
-  flake.nixosModules.nixps = { config, pkgs, lib, modulesPath, ... }: {
-
-
-
-    imports = [
-      (modulesPath + "/installer/scan/not-detected.nix")
-    ];
-
-
-    # CPU architechture
-
-    # Bootloader
-
-    # Kernel version
-    boot.kernelPackages = pkgs.linuxPackages_latest;
-
-  };
-
 
 }
