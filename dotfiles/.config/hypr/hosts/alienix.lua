@@ -26,3 +26,10 @@ local lower_brightness_cmd = "flock -n /tmp/ddcutil.lock ddcutil --bus 3 setvcp 
 -- LOG keybinds
 hl.bind("CTRL + XF86AudioRaiseVolume", hl.dsp.exec_cmd(raise_brightness_cmd), {locked = true, repeating = true})
 hl.bind("CTRL + XF86AudioLowerVolume", hl.dsp.exec_cmd(lower_brightness_cmd), {locked = true, repeating = true})
+
+-------------------------
+--- KEYBIND ALTERNATE ---
+-------------------------
+
+MAIN_MOD = "ALT"
+ALT_MOD = "SHIFT"
