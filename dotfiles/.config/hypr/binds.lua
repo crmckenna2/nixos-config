@@ -4,10 +4,10 @@
 
 -- Define the main modifier keys
 if MAIN_MOD == nil then
-    MAIN_MOD = "SUPER"
+    MAIN_MOD = "SUPER + "
 end
 if ALT_MOD == nil then
-    ALT_MOD = "ALT"
+    ALT_MOD = "ALT + "
 end
 
 -- Define the keys that bind directly to a workspace

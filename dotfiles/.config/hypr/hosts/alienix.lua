@@ -31,5 +31,5 @@ hl.bind("CTRL + XF86AudioLowerVolume", hl.dsp.exec_cmd(lower_brightness_cmd), {l
 --- KEYBIND ALTERNATE ---
 -------------------------
 
-MAIN_MOD = "ALT"
-ALT_MOD = "SHIFT"
+MAIN_MOD = "ALT + "
+ALT_MOD = "SHIFT + "
