@@ -1,8 +1,9 @@
-{ ... } : {
+{ lib, config, pkgs, ... } : {
+  
+  options.modules.neovim.enable = lib.mkEnableOption "the Neovim editor with a customized setup.";
 
-  flake.homeModules.neovim = { pkgs, ... } : {
+  config = lib.mkIf config.modules.neovim.enable {
 
-    # Configure neovim
     programs.neovim = {
 
       enable = true;
@@ -12,28 +13,22 @@
 
       extraPackages = with pkgs; [
 
-        # Search tool for telescope
+        # Search tools for telescope
         ripgrep
         fd
 
         # Treesitter CLI
         tree-sitter
 
-        # Nix LSP
+        # LSPs
         nixd
-
-        # Lua LSP
         lua-language-server
-
-        # QML LSP, yes that is the package name
         kdePackages.qtdeclarative
-
-        # Rust LSP
         rust-analyzer
 
       ];
 
-      plugins = with pkgs.vimPlugins; [
+      plugins = with pkgs.stable.vimPlugins; [
 
         # LSP config
         nvim-lspconfig
@@ -77,17 +72,6 @@
       withPython3 = false;
       withRuby = false;
 
-    };
-
-    # Symlink lua files to the neovim config
-    home.file.".config/nvim/lua" = {
-      source = ./lua;
-      recursive = true;
-      force = true;
-    };
-    home.file.".config/nvim/.luarc.json" = {
-      source = ./.luarc.json;
-      force = true;
     };
 
   };

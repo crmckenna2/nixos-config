@@ -7,7 +7,6 @@ local workspace_keys = {"U", "I", "O", "P", "BRACKETLEFT", "BRACKETRIGHT"}
 
 -- Define commands to be executed by keybinds
 local launcher_cmd = "uwsm app -- fuzzel '--launch-prefix=uwsm app --'"
-local exit_hyprland_cmd = "uwsm stop"
 local raise_volume_cmd = "wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"
 local lower_volume_cmd = "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"
 local mute_volume_cmd = "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
@@ -18,6 +17,12 @@ local player_next_cmd = "playerctl next"
 local play_pause_cmd = "playerctl play-pause"
 local player_previous_cmd = "playerctl previous"
 local screenshot_cmd = 'grim -g "$(slurp)" $(xdg-user-dir PICTURES)/$(date +"%b-%d-%Y--%-H:%M:%S-screenshot.png")'
+
+-- Toggle all keybinds
+hl.define_submap("empty", function()
+  hl.bind("SUPER + ESCAPE", hl.dsp.submap("reset"))
+end)
+hl.bind("SUPER + ESCAPE", hl.dsp.submap("empty"))
 
 -- Miscellaneous keybinds 
 hl.bind("SUPER + SPACE", hl.dsp.exec_cmd(launcher_cmd))

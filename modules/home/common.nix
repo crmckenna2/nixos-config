@@ -1,37 +1,6 @@
-{ self, ...}: {
+{ config, ... }: {
 
-  flake.nixosModules.cody = { pkgs, ...}: {
-
-    users.users.cody = {
-    
-      isNormalUser = true;
-      description = "cody";
-      extraGroups = [ "networkmanager" "wheel" ];
-      packages = with pkgs; [
-        fishMinimal
-        cascadia-code
-        unzip
-        zip
-      ];
-
-      # Set the default shell
-      shell = pkgs.fish;
-
-    };
-
-    # Configure home manager modules
-    home-manager.users.cody.imports = [
-      self.homeModules.cody
-      self.homeModules.neovim
-      self.homeModules.zed
-    ];
-
-    # Enable fish as a possible shell
-    programs.fish.enable = true;
-
-  };
-
-  flake.homeModules.cody = { config, ... } : {
+  config = {
 
     # Provide basic user info
     home.username = "cody";
@@ -48,9 +17,9 @@
       PI_CODING_AGENT_DIR = "${config.xdg.configHome}/pi/agent";
     };
 
-    # Symlink the dotfiles
+    # Symlink dotfiles
     home.file.".config" = {
-      source = ../dotfiles/.config;
+      source = ../../dotfiles/.config;
       recursive = true;
       force = true;
     };
