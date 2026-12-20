@@ -1,4 +1,4 @@
-{ lib, config, ... }: let
+{ lib, config, pkgs, ... }: let
 
   sshKeys = [
     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICh7Kr1zXCNu+SzbFwwwMDrI1gZoJIRMV0dG9CUU9Lxm cody@alienix"
@@ -13,6 +13,8 @@ in {
     tailscale.enable = lib.mkEnableOption "mesh VPN.";
     openssh-server.enable = lib.mkEnableOption "host an openssh server.";
     mDNS.enable = lib.mkEnableOption "Avahi multicast DNS resolution for devices on the local network.";
+    wakeOnLan.client.enable = lib.mkEnableOption "the ability to turn on the machine by recieving a magic packet from the LAN.";
+    wakeOnLan.server.enable = lib.mkEnableOption "the ability to send magic packets to machines on the LAN.";
   };
 
   config = lib.mkMerge [
@@ -54,6 +56,17 @@ in {
         enable = true;
         nssmdns4= true;
       };
+    })
+
+    (lib.mkIf config.modules.networking.wakeOnLan.client.enable {
+      networking.interfaces.enp6s0.wakeOnLan = {
+        enable = true;
+        policy = [ "magic" ];
+      };
+    })
+
+    (lib.mkIf config.modules.networking.wakeOnLan.server.enable {
+      environment.systemPackages = [ pkgs.wakeOnLan ];
     })
 
   ];
