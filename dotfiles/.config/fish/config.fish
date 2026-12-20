@@ -3,6 +3,7 @@ if status is-interactive
     # Set aliases
     alias nos="nh os switch ~/nixos-config"
     alias nosr="nos -H nixberry --target-host cody@nixberry --elevation-strategy=empty-password --flake ~/nixos-config"
+    alias wumf="wakeonlan 00:4e:01:b2:89:04"
     alias db="nixos-rebuild dry-build --show-trace --flake ~/nixos-config"
     alias ls="ls --color=auto --group-directories-first"
     alias la="ls --color=auto -a --group-directories-first"
