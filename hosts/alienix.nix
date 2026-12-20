@@ -62,9 +62,6 @@
       RebootWatchdogSec = "2min";
       RuntimeWatchdogSec = "30s";
     };
-    systemd.user.extraConfig = ''
-      DefaultTimeoutStopSec=15s
-    '';
 
     hardware.enableRedistributableFirmware = true;
     hardware.cpu.intel.updateMicrocode = true;
