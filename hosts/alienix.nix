@@ -17,6 +17,8 @@
       gaming.sunshine.enable = true;
     };
 
+    services.sunshine.package = pkgs.sunshine.override { cudaSupport = true; };
+
     users.users.cody = {
       isNormalUser = true;
       description = "cody";
