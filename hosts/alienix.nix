@@ -8,7 +8,6 @@
 
     modules = {
       networking.enable = true;
-      networking.wakeOnLan.client.enable = true;
       desktop.enable = true;
       desktop.displayType = "monitor";
       development.enable = true;
@@ -55,12 +54,6 @@
       open = true;
       nvidiaSettings = true;
       package = config.boot.kernelPackages.nvidiaPackages.latest;
-    };
-
-    systemd.settings.Manager = {
-      DefaultTimeoutStopSec = "15s";
-      RebootWatchdogSec = "2min";
-      RuntimeWatchdogSec = "30s";
     };
 
     hardware.enableRedistributableFirmware = true;

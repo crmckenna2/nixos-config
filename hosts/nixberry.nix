@@ -23,7 +23,6 @@
 
     modules = {
       networking.enable = true;
-      networking.wakeOnLan.server.enable = true;
       development.enable = true;
     };
 
