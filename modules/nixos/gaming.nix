@@ -47,6 +47,10 @@
         autoStart = true;
         capSysAdmin = true;
         openFirewall = true;
+        settings = {
+          capture = "kms";
+          csrf_allowed_origins = "https://alienix.local:47990";
+        };
       };
     })
 
