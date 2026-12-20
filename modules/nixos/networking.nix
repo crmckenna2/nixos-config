@@ -66,7 +66,7 @@ in {
     })
 
     (lib.mkIf config.modules.networking.wakeOnLan.server.enable {
-      environment.systemPackages = [ pkgs.wakeOnLan ];
+      environment.systemPackages = [ pkgs.wakeonlan ];
     })
 
   ];
