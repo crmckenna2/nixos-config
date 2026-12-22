@@ -1,7 +1,7 @@
 ----------------------------
 ---- DETERMINE THE HOST ----
 ----------------------------
-local HOSTNAME = ""
+local hostname = ""
 local f = io.open("/etc/hostname", "r")
 if (f ~= nil) then
   hostname = f:read("*a"):gsub("%s+", "")

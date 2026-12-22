@@ -42,6 +42,18 @@ hl.bind(MAIN_MOD .. "SLASH", hl.dsp.layout("promote"))
 hl.bind(MAIN_MOD .. "F", hl.dsp.window.fullscreen({mode = "maximized", action = "toggle"}))
 hl.bind(MAIN_MOD .. ALT_MOD .. "F", hl.dsp.window.fullscreen({mode = "fullscreen", action = "toggle"}))
 
+-- Mouse sensitivity
+local function change_sensitivity(step)
+    local current = hl.get_config("input.sensitivity") or 0
+    local next_sens = math.max(-1.0, math.min(1.0, current + step))
+    next_sens = math.floor(next_sens * 100 + 0.5) / 100
+    hl.config({
+        input = { sensitivity = next_sens },
+    })
+end
+hl.bind("CTRL + MOUSE_UP", function() change_sensitivity(0.1) end)
+hl.bind("CTRL + MOUSE_DOWN", function() change_sensitivity(-0.1) end)
+
 -- Vim movement
 hl.bind(MAIN_MOD .. "H", hl.dsp.layout("focus l"))
 hl.bind(MAIN_MOD .. "J", hl.dsp.focus({direction = "down"}))
