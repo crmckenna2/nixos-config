@@ -49,7 +49,7 @@
         openFirewall = true;
         settings = {
           capture = "kms";
-          csrf_allowed_origins = "https://alienix.local:47990";
+          csrf_allowed_origins = "https://alienix:47990,https://alienix.local:47990";
         };
       };
     })
