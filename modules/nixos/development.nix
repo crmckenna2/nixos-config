@@ -1,7 +1,7 @@
 { lib, config, pkgs, ... }: {
 
-  options.modules.development.enable = lib.mkEnableOption "Various GUI and CLI tools useful when writing code";
-  options.modules.development.agentic.enable = lib.mkEnableOption "Tools for agentic development";
+  options.modules.development.enable = lib.mkEnableOption "various GUI and CLI tools useful when writing code";
+  options.modules.development.agentic.enable = lib.mkEnableOption "tools for agentic development";
 
   config = lib.mkMerge [
 

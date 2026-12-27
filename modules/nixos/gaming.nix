@@ -1,12 +1,12 @@
 { lib, config, pkgs, ... }: {
 
   options.modules.gaming = {
-    enable = lib.mkEnableOption "Toggle the entire gaming module";
-    steam.enable = lib.mkEnableOption "PC video game store and library, Steam";
-    minecraft.enable = lib.mkEnableOption "FOSS launcher for minecraft";
-    homm3.enable = lib.mkEnableOption "Software required to run the homm3 binaries";
-    sunshine.enable = lib.mkEnableOption "Host desktop streaming and remote desktop";
-    moonlight.enable = lib.mkEnableOption "Client for Sunshine streaming";
+    enable = lib.mkEnableOption "a full gaming setup.";
+    steam.enable = lib.mkEnableOption "a PC video game store and library, Steam.";
+    minecraft.enable = lib.mkEnableOption "a FOSS launcher for minecraft.";
+    homm3.enable = lib.mkEnableOption "the software required to run the homm3 binaries.";
+    sunshine.enable = lib.mkEnableOption "software for hosting desktop streaming and remote desktop.";
+    moonlight.enable = lib.mkEnableOption "a client for desktop streaming.";
   };
 
   config = lib.mkMerge [

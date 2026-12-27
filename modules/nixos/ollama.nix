@@ -1,6 +1,6 @@
 { lib, config, pkgs, ... }: {
 
-  options.modules.ollama.enable = lib.mkEnableOption "ollama inference of various ~8B parameter models with CUDA.";
+  options.modules.ollama.enable = lib.mkEnableOption "Ollama inference of various ~8B parameter models with CUDA.";
 
   config = lib.mkIf config.modules.ollama.enable {
     services.ollama = {

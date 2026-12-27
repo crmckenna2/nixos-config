@@ -43,16 +43,16 @@ hl.bind(MAIN_MOD .. "F", hl.dsp.window.fullscreen({mode = "maximized", action = 
 hl.bind(MAIN_MOD .. ALT_MOD .. "F", hl.dsp.window.fullscreen({mode = "fullscreen", action = "toggle"}))
 
 -- Mouse sensitivity
+local current_sens = 0.0
 local function change_sensitivity(step)
-    local current = hl.get_config("input.sensitivity") or 0
-    local next_sens = math.max(-1.0, math.min(1.0, current + step))
-    next_sens = math.floor(next_sens * 100 + 0.5) / 100
+    current_sens = math.max(-1.0, math.min(1.0, current_sens + step))
+    current_sens = math.floor(current_sens * 100 + 0.5) / 100
     hl.config({
-        input = { sensitivity = next_sens },
+        input = { sensitivity = current_sens },
     })
 end
-hl.bind("CTRL + MOUSE_UP", function() change_sensitivity(0.1) end)
-hl.bind("CTRL + MOUSE_DOWN", function() change_sensitivity(-0.1) end)
+hl.bind("CTRL + mouse_down", function() change_sensitivity(-0.1) end)
+hl.bind("CTRL + mouse_up", function() change_sensitivity(0.1) end)
 
 -- Vim movement
 hl.bind(MAIN_MOD .. "H", hl.dsp.layout("focus l"))
