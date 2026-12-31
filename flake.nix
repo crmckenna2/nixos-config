@@ -21,6 +21,7 @@
       alienix = helpers.mkHost ((import ./hosts/alienix.nix) { inherit inputs lib; });
       nixps = helpers.mkHost ((import ./hosts/nixps.nix) { inherit inputs lib; });
       nixberry = helpers.mkHost ((import ./hosts/nixberry.nix) { inherit inputs lib; });
+      proxbox = helpers.mkHost ((import ./hosts/proxbox.nix) { inherit inputs lib; });
     };
 
     nixosModules.default = import-tree ./modules/nixos;
